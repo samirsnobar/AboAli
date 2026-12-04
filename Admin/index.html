@@ -1,1 +1,1938 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>لوحة الإدارة — مطعم أبو علي</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#0b0c10" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg-page: #0b0c10;
+        --bg-card: #151820;
+        --bg-card-inner: #101218;
+        --bg-input: #0e1015;
+        --red-primary: #c91229;
+        --red-hover: #df1b34;
+        --red-deep: #8f0c1d;
+        --green-save: #169c4b;
+        --green-hover: #1ab357;
+        --gold-accent: #e6b94d;
+        --text-main: #f8fafc;
+        --text-muted: #9ca3af;
+        --border-subtle: rgba(255, 255, 255, 0.08);
+        --border-red: rgba(201, 18, 41, 0.55);
+        --ease: cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        background-color: var(--bg-page);
+        color: var(--text-main);
+        font-family: "Cairo", "Tajawal", system-ui, sans-serif;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      body {
+        min-height: 100dvh;
+        background-color: var(--bg-page);
+        color: var(--text-main);
+        line-height: 1.55;
+        overflow-x: clip;
+      }
+
+      button,
+      input,
+      select,
+      textarea {
+        font-family: inherit;
+        color: inherit;
+      }
+
+      button {
+        border: none;
+        background: none;
+        cursor: pointer;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--gold-accent);
+        outline-offset: 2px;
+      }
+
+      /* ========================
+         Auth Login Screen
+         ======================== */
+      .auth-screen {
+        min-height: 100dvh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px 16px;
+      }
+
+      .auth-screen[hidden] {
+        display: none;
+      }
+
+      .auth-card {
+        width: 100%;
+        max-width: 410px;
+        padding: 26px 22px;
+        border-radius: 20px;
+        background: var(--bg-card);
+        border: 1px solid var(--border-subtle);
+        border-bottom: 2px solid var(--red-primary);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+      }
+
+      .auth-brand {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        margin-bottom: 22px;
+      }
+
+      .auth-logo {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 2px solid var(--gold-accent);
+        margin-bottom: 12px;
+      }
+
+      .auth-title {
+        font-size: 1.35rem;
+        font-weight: 800;
+        color: var(--text-main);
+      }
+
+      .auth-subtitle {
+        font-size: 0.85rem;
+        color: var(--gold-accent);
+        margin-top: 2px;
+      }
+
+      .auth-form {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .password-wrap {
+        position: relative;
+        display: flex;
+        align-items: center;
+      }
+
+      .password-wrap .field-input {
+        padding-left: 56px;
+      }
+
+      .password-toggle {
+        position: absolute;
+        left: 6px;
+        min-height: 36px;
+        padding: 0 10px;
+        border-radius: 8px;
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: var(--text-muted);
+      }
+
+      .password-toggle:hover {
+        color: var(--text-main);
+        background: rgba(255, 255, 255, 0.08);
+      }
+
+      .auth-error {
+        padding: 10px 12px;
+        border-radius: 10px;
+        background: rgba(201, 18, 41, 0.16);
+        border: 1px solid rgba(201, 18, 41, 0.5);
+        color: #fecaca;
+        font-size: 0.84rem;
+      }
+
+      .auth-footer-link {
+        margin-top: 16px;
+        text-align: center;
+        font-size: 0.85rem;
+        color: var(--text-muted);
+      }
+
+      .auth-footer-link a:hover {
+        color: var(--gold-accent);
+      }
+
+      /* ========================
+         Admin Shell Container
+         ======================== */
+      .admin-wrap {
+        width: 100%;
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 14px 12px 48px;
+      }
+
+      @media (min-width: 640px) {
+        .admin-wrap {
+          padding: 20px 20px 56px;
+        }
+      }
+
+      /* Top Header Card (Matches Screenshot) */
+      .header-card {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 12px 14px;
+        border-radius: 16px;
+        background: var(--bg-card);
+        border: 1px solid var(--border-subtle);
+        border-bottom: 2px solid var(--red-primary);
+        margin-bottom: 14px;
+      }
+
+      .header-brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 0;
+      }
+
+      .header-logo {
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 2px solid var(--gold-accent);
+        flex-shrink: 0;
+      }
+
+      .header-titles {
+        min-width: 0;
+      }
+
+      .header-title {
+        font-size: 1.08rem;
+        font-weight: 800;
+        color: #f43f5e;
+        line-height: 1.25;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .header-stats {
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: #22c55e;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .btn-logout {
+        min-height: 40px;
+        padding: 6px 14px;
+        border-radius: 10px;
+        background: var(--red-primary);
+        color: #fff;
+        font-size: 0.88rem;
+        font-weight: 800;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: background-color 0.15s, transform 0.12s;
+      }
+
+      .btn-logout:hover {
+        background: var(--red-hover);
+      }
+
+      .btn-logout:active {
+        transform: scale(0.96);
+      }
+
+      /* 3 Navigation Tabs (Matches Screenshot) */
+      .nav-tabs {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+        margin-bottom: 16px;
+      }
+
+      .nav-tab {
+        min-height: 62px;
+        padding: 10px 6px;
+        border-radius: 12px;
+        background: var(--bg-card);
+        border: 1px solid var(--border-subtle);
+        color: var(--text-main);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        font-size: 0.86rem;
+        font-weight: 800;
+        transition:
+          background-color 0.18s var(--ease),
+          border-color 0.18s var(--ease),
+          transform 0.14s var(--ease);
+      }
+
+      .nav-tab:active {
+        transform: scale(0.97);
+      }
+
+      .nav-tab.is-active {
+        background: linear-gradient(160deg, var(--red-hover), var(--red-primary));
+        border-color: rgba(255, 255, 255, 0.22);
+        box-shadow: 0 6px 18px rgba(201, 18, 41, 0.38);
+      }
+
+      /* Alert & Seed Boxes */
+      .error-banner {
+        margin-bottom: 14px;
+        padding: 14px;
+        border-radius: 14px;
+        background: rgba(201, 18, 41, 0.14);
+        border: 1px solid rgba(201, 18, 41, 0.5);
+        color: #fecaca;
+        font-size: 0.86rem;
+      }
+
+      .seed-banner {
+        margin-bottom: 16px;
+        padding: 18px 16px;
+        border-radius: 16px;
+        background: var(--bg-card);
+        border: 1px solid rgba(230, 185, 77, 0.35);
+        text-align: center;
+      }
+
+      .seed-banner h2 {
+        font-size: 1.05rem;
+        font-weight: 800;
+        color: var(--gold-accent);
+        margin-bottom: 6px;
+      }
+
+      .seed-banner p {
+        font-size: 0.85rem;
+        color: var(--text-muted);
+        margin-bottom: 14px;
+      }
+
+      /* Section Cards */
+      .section-card {
+        padding: 16px;
+        border-radius: 16px;
+        background: var(--bg-card);
+        border: 1px solid var(--border-subtle);
+        margin-bottom: 16px;
+      }
+
+      .section-heading {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 1.05rem;
+        font-weight: 800;
+        color: #f43f5e;
+        padding-bottom: 12px;
+        margin-bottom: 14px;
+        border-bottom: 1px solid var(--border-subtle);
+      }
+
+      /* Form Inputs & Upload Box */
+      .stack-form {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .field-input,
+      .field-select {
+        width: 100%;
+        min-height: 48px;
+        padding: 10px 14px;
+        border-radius: 12px;
+        background: var(--bg-input);
+        border: 1px solid var(--border-subtle);
+        color: var(--text-main);
+        font-size: 0.95rem;
+        transition: border-color 0.18s;
+      }
+
+      .field-input:focus,
+      .field-select:focus {
+        outline: none;
+        border-color: var(--red-primary);
+      }
+
+      .field-input::placeholder {
+        color: var(--text-muted);
+      }
+
+      .upload-box {
+        width: 100%;
+        min-height: 52px;
+        padding: 10px 14px;
+        border-radius: 12px;
+        background: var(--bg-input);
+        border: 1.5px dashed var(--border-red);
+        color: var(--text-main);
+        font-size: 0.9rem;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        cursor: pointer;
+        transition: background-color 0.16s, border-color 0.16s;
+      }
+
+      .upload-box:hover {
+        background: rgba(201, 18, 41, 0.12);
+        border-color: var(--red-hover);
+      }
+
+      .upload-preview-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 8px 10px;
+        border-radius: 12px;
+        background: var(--bg-input);
+        border: 1px solid var(--border-subtle);
+      }
+
+      .upload-preview-row[hidden] {
+        display: none;
+      }
+
+      .upload-preview-img {
+        width: 52px;
+        height: 52px;
+        border-radius: 10px;
+        object-fit: cover;
+        flex-shrink: 0;
+      }
+
+      .upload-preview-text {
+        flex: 1;
+        font-size: 0.82rem;
+        color: #22c55e;
+        font-weight: 700;
+      }
+
+      .btn-red-full {
+        width: 100%;
+        min-height: 48px;
+        padding: 10px 16px;
+        border-radius: 12px;
+        background: var(--red-primary);
+        color: #fff;
+        font-size: 1rem;
+        font-weight: 800;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        transition: background-color 0.16s, transform 0.12s;
+      }
+
+      .btn-red-full:hover {
+        background: var(--red-hover);
+      }
+
+      .btn-red-full:active {
+        transform: scale(0.98);
+      }
+
+      .btn-red-full:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+      }
+
+      .btn-gold {
+        min-height: 44px;
+        padding: 8px 18px;
+        border-radius: 10px;
+        background: var(--gold-accent);
+        color: #16100a;
+        font-size: 0.9rem;
+        font-weight: 800;
+      }
+
+      /* Existing Category Item Card (Tab 1) */
+      .edit-cat-list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .edit-cat-card {
+        padding: 12px;
+        border-radius: 14px;
+        background: var(--bg-card-inner);
+        border: 1px solid var(--border-subtle);
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .edit-cat-top {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .thumb-square {
+        width: 56px;
+        height: 56px;
+        border-radius: 10px;
+        object-fit: cover;
+        background: #1d212b;
+        border: 1px solid var(--border-subtle);
+        flex-shrink: 0;
+      }
+
+      .edit-cat-name-input {
+        flex: 1;
+        min-width: 0;
+        min-height: 44px;
+        padding: 8px 12px;
+        border-radius: 10px;
+        background: var(--bg-input);
+        border: 1px solid var(--border-subtle);
+        color: var(--text-main);
+        font-size: 0.95rem;
+        font-weight: 700;
+      }
+
+      .edit-cat-name-input:focus {
+        outline: none;
+        border-color: var(--green-save);
+      }
+
+      .edit-cat-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .btn-green {
+        min-height: 40px;
+        padding: 6px 14px;
+        border-radius: 10px;
+        background: var(--green-save);
+        color: #fff;
+        font-size: 0.88rem;
+        font-weight: 800;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        white-space: nowrap;
+        transition: background-color 0.15s, transform 0.12s;
+      }
+
+      .btn-green:hover {
+        background: var(--green-hover);
+      }
+
+      .btn-green:active {
+        transform: scale(0.97);
+      }
+
+      /* Tab 3: Price & Item Editor Groups (Matches Screenshot 2) */
+      .cat-price-group {
+        padding: 14px;
+        border-radius: 14px;
+        background: var(--bg-card-inner);
+        border: 1px solid var(--border-subtle);
+        margin-bottom: 14px;
+      }
+
+      .cat-price-group:last-child {
+        margin-bottom: 0;
+      }
+
+      .cat-group-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding-bottom: 10px;
+        margin-bottom: 12px;
+        border-bottom: 1px solid var(--red-primary);
+      }
+
+      .cat-group-title {
+        font-size: 1rem;
+        font-weight: 800;
+        color: var(--text-main);
+      }
+
+      .btn-red-sm {
+        min-height: 36px;
+        padding: 6px 12px;
+        border-radius: 9px;
+        background: var(--red-primary);
+        color: #fff;
+        font-size: 0.82rem;
+        font-weight: 800;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        white-space: nowrap;
+        transition: background-color 0.15s, transform 0.12s;
+      }
+
+      .btn-red-sm:hover {
+        background: var(--red-hover);
+      }
+
+      .btn-red-sm:active {
+        transform: scale(0.96);
+      }
+
+      .dish-cards-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .dish-edit-card {
+        padding: 12px;
+        border-radius: 12px;
+        background: var(--bg-card);
+        border: 1px solid var(--border-subtle);
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .dish-edit-top {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .dish-thumb-btn {
+        position: relative;
+        width: 56px;
+        height: 56px;
+        border-radius: 10px;
+        overflow: hidden;
+        flex-shrink: 0;
+        background: #1d212b;
+        border: 1px solid var(--border-subtle);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--gold-accent);
+      }
+
+      .dish-thumb-btn img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .dish-edit-name {
+        flex: 1;
+        min-width: 0;
+        min-height: 44px;
+        padding: 8px 12px;
+        border-radius: 10px;
+        background: var(--bg-input);
+        border: 1px solid var(--border-subtle);
+        color: var(--text-main);
+        font-size: 0.94rem;
+        font-weight: 700;
+      }
+
+      .dish-edit-price {
+        width: 100%;
+        min-height: 44px;
+        padding: 8px 12px;
+        border-radius: 10px;
+        background: var(--bg-input);
+        border: 1px solid var(--border-subtle);
+        color: var(--gold-accent);
+        font-size: 0.96rem;
+        font-weight: 800;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .dish-edit-name:focus,
+      .dish-edit-price:focus {
+        outline: none;
+        border-color: var(--green-save);
+      }
+
+      .dish-edit-bottom {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .btn-trash {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        background: var(--red-primary);
+        color: #fff;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: background-color 0.15s, transform 0.12s;
+      }
+
+      .btn-trash:hover {
+        background: var(--red-hover);
+      }
+
+      .btn-trash:active {
+        transform: scale(0.95);
+      }
+
+      .btn-photo-mini {
+        min-height: 40px;
+        padding: 6px 12px;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid var(--border-subtle);
+        color: var(--text-main);
+        font-size: 0.8rem;
+        font-weight: 700;
+      }
+
+      .btn-photo-mini:hover {
+        border-color: var(--gold-accent);
+      }
+
+      /* Confirm Modal */
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 200;
+        background: rgba(5, 6, 9, 0.8);
+        backdrop-filter: blur(5px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+      }
+
+      .modal-backdrop[hidden] {
+        display: none;
+      }
+
+      .modal-box {
+        width: 100%;
+        max-width: 390px;
+        padding: 20px;
+        border-radius: 16px;
+        background: var(--bg-card);
+        border: 1px solid var(--border-red);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+      }
+
+      .modal-box h3 {
+        font-size: 1.08rem;
+        font-weight: 800;
+        color: var(--text-main);
+        margin-bottom: 8px;
+      }
+
+      .modal-box p {
+        font-size: 0.9rem;
+        color: var(--text-muted);
+        margin-bottom: 18px;
+      }
+
+      .modal-btns {
+        display: flex;
+        justify-content: flex-end;
+        gap: 8px;
+      }
+
+      .btn-cancel {
+        min-height: 40px;
+        padding: 6px 14px;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.08);
+        color: var(--text-main);
+        font-size: 0.86rem;
+        font-weight: 700;
+      }
+
+      /* Toast */
+      .toast-stack {
+        position: fixed;
+        bottom: 18px;
+        left: 16px;
+        right: 16px;
+        z-index: 300;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        pointer-events: none;
+      }
+
+      .toast {
+        padding: 10px 18px;
+        border-radius: 12px;
+        background: #141923;
+        border: 1px solid var(--green-save);
+        color: #fff;
+        font-size: 0.88rem;
+        font-weight: 700;
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
+        animation: toastIn 0.22s var(--ease);
+      }
+
+      .toast.is-error {
+        border-color: var(--red-primary);
+        color: #fecaca;
+      }
+
+      @keyframes toastIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .hidden-file-input {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 1. Firebase Auth Login Screen -->
+    <section id="auth-screen" class="auth-screen" aria-labelledby="auth-heading">
+      <div class="auth-card">
+        <div class="auth-brand">
+          <img
+            src="/assets/aistudio/IMG-20261204-WA0000_b39afb18.jpg"
+            alt="شعار مطعم أبو علي"
+            class="auth-logo"
+            referrerpolicy="no-referrer"
+          />
+          <h1 id="auth-heading" class="auth-title">تسجيل الدخول — لوحة الإدارة</h1>
+          <p class="auth-subtitle">مطعم أبو علي · اللاذقية القرداحة</p>
+        </div>
+
+        <div id="auth-loading-msg" style="text-align: center; font-size: 0.9rem; color: var(--text-muted); padding: 10px 0;">
+          جاري التحقق من الجلسة...
+        </div>
+
+        <form id="auth-login-form" class="auth-form" hidden>
+          <div id="auth-error-box" class="auth-error" role="alert" hidden></div>
+
+          <input
+            id="auth-email-input"
+            type="email"
+            class="field-input"
+            dir="ltr"
+            autocomplete="email"
+            required
+            placeholder="البريد الإلكتروني"
+          />
+
+          <div class="password-wrap">
+            <input
+              id="auth-password-input"
+              type="password"
+              class="field-input"
+              dir="ltr"
+              autocomplete="current-password"
+              required
+              placeholder="كلمة المرور"
+            />
+            <button id="auth-toggle-password" type="button" class="password-toggle">عرض</button>
+          </div>
+
+          <button id="auth-submit-btn" type="submit" class="btn-red-full">
+            تسجيل الدخول
+          </button>
+        </form>
+
+        <div class="auth-footer-link">
+          <a href="/">العودة إلى المينيو</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Main Admin Dashboard -->
+    <div id="admin-wrap" class="admin-wrap" hidden>
+      <!-- Top Header Card -->
+      <header class="header-card">
+        <div class="header-brand">
+          <img
+            src="/assets/aistudio/IMG-20261204-WA0000_b39afb18.jpg"
+            alt="شعار مطعم أبو علي"
+            class="header-logo"
+            referrerpolicy="no-referrer"
+          />
+          <div class="header-titles">
+            <h1 class="header-title">لوحة إدارة - مطعم أبو علي</h1>
+            <div id="header-stats" class="header-stats">جاري الاتصال...</div>
+          </div>
+        </div>
+        <button id="btn-sign-out" type="button" class="btn-logout">خروج</button>
+      </header>
+
+      <!-- 3 Main Tabs -->
+      <nav class="nav-tabs" aria-label="أقسام لوحة الإدارة">
+        <button type="button" class="nav-tab is-active" data-tab="categories">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M10 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-8l-2-2z"/>
+          </svg>
+          <span>إضافة قسم</span>
+        </button>
+        <button type="button" class="nav-tab" data-tab="items">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm5 11h-4v4h-2v-4H7v-2h4V7h2v4h4z"/>
+          </svg>
+          <span>إضافة صنف</span>
+        </button>
+        <button type="button" class="nav-tab" data-tab="prices">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M21.41 11.58l-9-9A2 2 0 0 0 11 2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 .59 1.42l9 9a2 2 0 0 0 2.82 0l7-7a2 2 0 0 0 0-2.84zM6.5 8A1.5 1.5 0 1 1 8 6.5 1.5 1.5 0 0 1 6.5 8z"/>
+          </svg>
+          <span>تعديل الأسعار</span>
+        </button>
+      </nav>
+
+      <!-- Firestore Error Banner -->
+      <div id="firestore-error-banner" class="error-banner" hidden></div>
+
+      <!-- Empty Firestore Seed Banner -->
+      <div id="seed-banner" class="seed-banner" hidden>
+        <h2>قاعدة البيانات فارغة حالياً</h2>
+        <p>اضغط الزر أدناه لرفع المينيو الافتراضي لمطعم أبو علي (6 أقسام و36 صنفاً) والبدء بالتعديل اللحظي فوراً.</p>
+        <button id="btn-seed-default" type="button" class="btn-gold">استيراد المينيو الافتراضي</button>
+      </div>
+
+      <!-- TAB 1: إضافة قسم + تعديل الأقسام الحالية -->
+      <section id="tab-categories">
+        <div class="section-card">
+          <h2 class="section-heading">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M10 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-8l-2-2z"/>
+            </svg>
+            <span>إضافة قسم جديد</span>
+          </h2>
+
+          <form id="add-cat-form" class="stack-form">
+            <input
+              id="new-cat-name"
+              type="text"
+              class="field-input"
+              required
+              placeholder="اسم القسم (مثلاً: مشروبات، سندويش...)"
+            />
+
+            <label class="upload-box" for="new-cat-file">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M21 19V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2zM8.5 13.5l2.5 3 3.5-4.5 4.5 6H5z"/>
+              </svg>
+              <span>اختر صورة القسم من الاستوديو (ضغط تلقائي)</span>
+            </label>
+            <input id="new-cat-file" type="file" accept="image/*" class="hidden-file-input" />
+
+            <div id="new-cat-preview-row" class="upload-preview-row" hidden>
+              <img id="new-cat-preview-img" class="upload-preview-img" src="" alt="معاينة" />
+              <span id="new-cat-preview-text" class="upload-preview-text">تم تجهيز الصورة بنجاح</span>
+            </div>
+
+            <button id="btn-add-cat-submit" type="submit" class="btn-red-full">
+              إضافة القسم فوراً
+            </button>
+          </form>
+        </div>
+
+        <div class="section-card">
+          <h2 class="section-heading">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+              <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+            </svg>
+            <span>تعديل اسم وصورة الأقسام الحالية</span>
+          </h2>
+          <div id="edit-cat-list" class="edit-cat-list"></div>
+        </div>
+      </section>
+
+      <!-- TAB 2: إضافة صنف -->
+      <section id="tab-items" hidden>
+        <div class="section-card">
+          <h2 class="section-heading">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm5 11h-4v4h-2v-4H7v-2h4V7h2v4h4z"/>
+            </svg>
+            <span>إضافة منتج / صنف جديد</span>
+          </h2>
+
+          <form id="add-item-form" class="stack-form">
+            <select id="new-item-cat" class="field-select" required aria-label="اختر القسم"></select>
+
+            <input
+              id="new-item-name"
+              type="text"
+              class="field-input"
+              required
+              placeholder="اسم المنتج"
+            />
+
+            <input
+              id="new-item-price"
+              type="text"
+              class="field-input"
+              required
+              placeholder="السعر (مثلاً: 45,000 ل.س)"
+            />
+
+            <input
+              id="new-item-desc"
+              type="text"
+              class="field-input"
+              placeholder="وصف مختصر للصنف (اختياري)"
+            />
+
+            <label class="upload-box" for="new-item-file">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 9a3.5 3.5 0 1 0 3.5 3.5A3.5 3.5 0 0 0 12 9zm7-4h-2.58l-1.71-1.71A1 1 0 0 0 14 3h-4a1 1 0 0 0-.71.29L7.58 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm-7 12a4.5 4.5 0 1 1 4.5-4.5A4.5 4.5 0 0 1 12 17z"/>
+              </svg>
+              <span>اختر صورة المنتج من الاستوديو (ضغط تلقائي)</span>
+            </label>
+            <input id="new-item-file" type="file" accept="image/*" class="hidden-file-input" />
+
+            <div id="new-item-preview-row" class="upload-preview-row" hidden>
+              <img id="new-item-preview-img" class="upload-preview-img" src="" alt="معاينة" />
+              <span id="new-item-preview-text" class="upload-preview-text">تم تجهيز الصورة بنجاح</span>
+            </div>
+
+            <button id="btn-add-item-submit" type="submit" class="btn-red-full">
+              إضافة المنتج فوراً
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- TAB 3: تعديل الأسعار والأصناف -->
+      <section id="tab-prices" hidden>
+        <div class="section-card">
+          <h2 class="section-heading">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M21.41 11.58l-9-9A2 2 0 0 0 11 2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 .59 1.42l9 9a2 2 0 0 0 2.82 0l7-7a2 2 0 0 0 0-2.84zM6.5 8A1.5 1.5 0 1 1 8 6.5 1.5 1.5 0 0 1 6.5 8z"/>
+            </svg>
+            <span>تعديل الأسعار والأصناف</span>
+          </h2>
+          <div id="prices-groups-container"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Shared Hidden File Input for Updating Existing Category / Dish Photo -->
+    <input id="shared-photo-picker" type="file" accept="image/*" class="hidden-file-input" />
+
+    <!-- Confirm Delete Modal -->
+    <div id="confirm-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="confirm-title" hidden>
+      <div class="modal-box">
+        <h3 id="confirm-title">تأكيد الحذف</h3>
+        <p id="confirm-msg"></p>
+        <div class="modal-btns">
+          <button id="confirm-cancel" type="button" class="btn-cancel">إلغاء</button>
+          <button id="confirm-ok" type="button" class="btn-red-sm">نعم، حذف</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
+
+    <script type="module">
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+      import {
+        getAuth,
+        onAuthStateChanged,
+        signInWithEmailAndPassword,
+        signOut
+      } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+      import {
+        getFirestore,
+        collection,
+        doc,
+        setDoc,
+        updateDoc,
+        deleteDoc,
+        onSnapshot,
+        query,
+        orderBy,
+        writeBatch
+      } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+
+      (function () {
+        "use strict";
+
+        var firebaseConfig = {
+          apiKey: "AIzaSyBtAWHJl295jJrciJd2J3AJ8pZtcxYF6yw",
+          authDomain: "abo-ali-rest.firebaseapp.com",
+          projectId: "abo-ali-rest",
+          storageBucket: "abo-ali-rest.firebasestorage.app",
+          messagingSenderId: "938667417499",
+          appId: "1:938667417499:web:db8a8de83bd31819c8cb3e",
+          measurementId: "G-FNT665NBQF"
+        };
+
+        var DEFAULT_SEED_CATEGORIES = [
+          {
+            id: "grills",
+            order: 1,
+            visible: true,
+            title: "المشاوي",
+            tagline: "مشاوي طازجة على الفحم تُقدّم مع الخبز الساخن والمقبلات",
+            image: "/src/assets/images/cat_grills_platter_1796410392361.jpg",
+            iconType: "grill",
+            items: [
+              { id: "g1", name: "كباب حلبي عالفحم", desc: "لحم غنم طازج متبّل بالبهارات الشامية والبقدونس، مشوي على الجمر مع البصل والبندورة المشوية.", price: "110,000 ل.س", image: "/src/assets/images/cat_grills_platter_1796410392361.jpg", focus: "42% 52%", featured: true, available: true },
+              { id: "g2", name: "شيش طاووق أبو علي", desc: "قطع صدر دجاج متبّلة بالثوم واللبن والزعفران، مشوية بعناية لتبقى طرية ومقرمشة من الخارج.", price: "90,000 ل.س", image: "/src/assets/images/cat_grills_platter_1796410392361.jpg", focus: "66% 58%", featured: false, available: true },
+              { id: "g3", name: "جاط مشاوي مشكل", desc: "تشكيلة فاخرة من الكباب والشيش طاووق وأوصال اللحم مع الخبز المحمّص والحمص والثومية.", price: "165,000 ل.س", image: "/src/assets/images/cat_grills_platter_1796410392361.jpg", focus: "50% 48%", featured: true, available: true },
+              { id: "g4", name: "أوصال لحم غنم", desc: "مكعبات لحم غنم طرية مشوية على الفحم الهادئ مع البهارات العربية الأصيلة.", price: "125,000 ل.س", iconType: "grill", featured: false, available: true },
+              { id: "g5", name: "فروج مشوي عالفحم", desc: "فروج كامل متبّل بخلطة أبو علي الخاصة، مشوي على الفحم ومقدّم مع البطاطا والثومية.", price: "130,000 ل.س", iconType: "grill", featured: false, available: true },
+              { id: "g6", name: "عرايس لحم مقرمشة", desc: "خبز عربي محشو بلحم الغنم المتبّل بدبس الرمان والصنوبر ومشوي على الفحم.", price: "75,000 ل.س", iconType: "grill", featured: false, available: true }
+            ]
+          },
+          {
+            id: "meals",
+            order: 2,
+            visible: true,
+            title: "الوجبات",
+            tagline: "وجبات رئيسية متكاملة تُقدّم مع البطاطا المقلية والصلصات الخاصة",
+            image: "/src/assets/images/cat_meals_steak_1796410393655.jpg",
+            iconType: "meal",
+            items: [
+              { id: "m1", name: "ستيك لحم بصوص الفطر", desc: "شريحة لحم عجل طرية مشوية مع صلصة الفطر والفلفل الأسود، تُقدّم مع بطاطا ودجز وخضار سوتيه.", price: "155,000 ل.س", image: "/src/assets/images/cat_meals_steak_1796410393655.jpg", focus: "62% 56%", featured: true, available: true },
+              { id: "m2", name: "وجبة كريسبي دجاج", desc: "قطع فيليه دجاج مقرمشة بالتتبيلة الذهبية، تُقدّم مع بطاطا مقرمشة، كول سلو، وصوص شيدر.", price: "85,000 ل.س", iconType: "meal", featured: true, available: true },
+              { id: "m3", name: "وجبة اسكالوب دجاج", desc: "صدر دجاج مقلي بالبقسماط الذهبي مع بطاطا مقلية وسلطة ملفوف طازجة.", price: "80,000 ل.س", iconType: "meal", featured: false, available: true },
+              { id: "m4", name: "فروج بروستد مقرمش", desc: "نصف فروج بروستد مقرمش بتوابل خاصة مع ثومية أبو علي والبطاطا والخبز.", price: "95,000 ل.س", iconType: "meal", featured: false, available: true },
+              { id: "m5", name: "وجبة شاورما عربي", desc: "رقائق شاورما دجاج مقطعة ومحمرة مع المخلل والثومية والبطاطا المقلية.", price: "75,000 ل.س", image: "/src/assets/images/cat_sandwiches_burger_1796410394277.jpg", focus: "78% 66%", featured: false, available: true },
+              { id: "m6", name: "كوردون بلو دجاج", desc: "صدر دجاج محشو بجبنة الموزاريلا والتركي المدخن مع صوص الكريمة والبطاطا.", price: "98,000 ل.س", iconType: "meal", featured: false, available: true }
+            ]
+          },
+          {
+            id: "sandwiches",
+            order: 3,
+            visible: true,
+            title: "السندويش",
+            tagline: "سندويشات وبرغر محضّرة على الطلب بخبز طازج وصوصات غنية",
+            image: "/src/assets/images/cat_sandwiches_burger_1796410394277.jpg",
+            iconType: "sandwich",
+            items: [
+              { id: "s1", name: "برغر أبو علي بالجبنة", desc: "قطعة لحم بقري مشوية مع جبنة شيدر ذائبة، خس مقرمش، بندورة وصوص خاص مع بطاطا.", price: "68,000 ل.س", image: "/src/assets/images/cat_sandwiches_burger_1796410394277.jpg", focus: "25% 58%", featured: true, available: true },
+              { id: "s2", name: "سندويش شاورما دجاج", desc: "شاورما دجاج متبّلة بخبز الصاج المحمّص مع الثومية والمخلل ودبس الرمان.", price: "38,000 ل.س", image: "/src/assets/images/cat_sandwiches_burger_1796410394277.jpg", focus: "76% 65%", featured: true, available: true },
+              { id: "s3", name: "سندويش كريسبي رول", desc: "أصابع دجاج كريسبي مقرمشة ملفوفة بخبز التورتيلا مع جبنة شيدر وخس وصوص باربكيو.", price: "48,000 ل.س", iconType: "sandwich", featured: false, available: true },
+              { id: "s4", name: "سندويش فاهيتا دجاج", desc: "شرائح دجاج مشوية مع الفليفلة الملونة والبصل المكرمل وجبنة الموزاريلا الذائبة.", price: "52,000 ل.س", iconType: "sandwich", featured: false, available: true },
+              { id: "s5", name: "سندويش شيش طاووق", desc: "أسياخ شيش طاووق مشوية عالفحم مع البطاطا المقلية والثومية والمخلل.", price: "45,000 ل.س", iconType: "sandwich", featured: false, available: true },
+              { id: "s6", name: "سندويش فرنسيسكو", desc: "شرائح دجاج متبّلة بالصويا والذرة مع المايونيز وجبنة القشقوان بالخبز الفرنسي.", price: "50,000 ل.س", iconType: "sandwich", featured: false, available: true }
+            ]
+          },
+          {
+            id: "oven",
+            order: 4,
+            visible: true,
+            title: "الفرن والمعجنات",
+            tagline: "بيتزا ومعجنات ساخنة مخبوزة للتو بعجينة هشة ومكونات طازجة",
+            image: "/src/assets/images/cat_oven_pizza_1796410395034.jpg",
+            iconType: "oven",
+            items: [
+              { id: "o1", name: "بيتزا سوبريم أبو علي", desc: "صلصة بندورة إيطالية، جبنة موزاريلا غنية، لحم متبّل، سلامي، فليفلة ملونة وزيتون.", price: "95,000 ل.س", image: "/src/assets/images/cat_oven_pizza_1796410395034.jpg", focus: "38% 55%", featured: true, available: true },
+              { id: "o2", name: "كالزوني دجاج بالجبنة", desc: "فطيرة فرن مقفولة محشوة بقطع الدجاج المشوي والجبنة والأعشاب الإيطالية مع صوص التغميس.", price: "72,000 ل.س", image: "/src/assets/images/cat_oven_pizza_1796410395034.jpg", focus: "82% 56%", featured: true, available: true },
+              { id: "o3", name: "بيتزا مارغريتا كلاسيك", desc: "صلصة الطماطم الطازجة مع جبنة الموزاريلا الذائبة وورق الريحان وزيت الزيتون.", price: "70,000 ل.س", iconType: "oven", featured: false, available: true },
+              { id: "o4", name: "فطيرة قشقوان ومرتديلا", desc: "عجينة رقيقة مخبوزة بالفرن الحجري مع جبنة القشقوان والمرتديلا وحبة البركة.", price: "42,000 ل.س", iconType: "oven", featured: false, available: true },
+              { id: "o5", name: "صفيحة لحم بدبس الرمان", desc: "لحم مفروم متبّل بالطماطم والبصل ودبس الرمان على عجينة مقرمشة.", price: "48,000 ل.س", iconType: "oven", featured: false, available: true },
+              { id: "o6", name: "مناقيش زعتر وجبنة", desc: "زعتر بلدي بزيت الزيتون البكر مع جبنة عكاوي طازجة.", price: "28,000 ل.س", iconType: "oven", featured: false, available: true }
+            ]
+          },
+          {
+            id: "appetizers",
+            order: 5,
+            visible: true,
+            title: "المقبلات والسلطات",
+            tagline: "مقبلات شامية أصيلة وسلطات طازجة تفتح الشهية",
+            image: "/src/assets/images/cat_appetizers_mezze_1796410395261.jpg",
+            iconType: "mezze",
+            items: [
+              { id: "a1", name: "حمص بالطحينة والزيت", desc: "حمص كريمي ناعم مخفوق بالطحينة وعصير الليمون ومزيّن بزيت الزيتون البلدي.", price: "28,000 ل.س", image: "/src/assets/images/cat_appetizers_mezze_1796410395261.jpg", focus: "50% 48%", featured: true, available: true },
+              { id: "a2", name: "كبة مقلية مقرمشة", desc: "٤ حبات كبة برغل مقرمشة محشوة باللحم المفروم والجوز والبهارات الحلبية.", price: "45,000 ل.س", image: "/src/assets/images/cat_appetizers_mezze_1796410395261.jpg", focus: "28% 72%", featured: true, available: true },
+              { id: "a3", name: "فتوش بدبس الرمان", desc: "خضار موسمية طازجة مع السماق، الخبز المحمّص، الرمان ودبس الرمان الأصلي.", price: "32,000 ل.س", image: "/src/assets/images/cat_appetizers_mezze_1796410395261.jpg", focus: "78% 72%", featured: false, available: true },
+              { id: "a4", name: "سلة بطاطا مقلية", desc: "بطاطا ذهبية مقرمشة متبّلة بالأعشاب وتُقدّم مع الكاتشب والثومية.", price: "25,000 ل.س", image: "/src/assets/images/cat_appetizers_mezze_1796410395261.jpg", focus: "82% 40%", featured: false, available: true },
+              { id: "a5", name: "متبل باذنجان مشوي", desc: "باذنجان مشوي على النار ممزوج بالطحينة واللبن والثوم وزيت الزيتون.", price: "28,000 ل.س", iconType: "mezze", featured: false, available: true },
+              { id: "a6", name: "تبولة شامية", desc: "بقدونس طازج مفروم ناعماً مع البرغل والطماطم والنعناع وعصير الليمون.", price: "30,000 ل.س", iconType: "mezze", featured: false, available: true }
+            ]
+          },
+          {
+            id: "drinks_sweets",
+            order: 6,
+            visible: true,
+            title: "المشروبات والحلويات",
+            tagline: "عصائر وكوكتيلات طبيعية منعشة وحلويات غنية بالشوكولا",
+            image: "/src/assets/images/cat_drinks_sweets_1796410395872.jpg",
+            iconType: "drink",
+            items: [
+              { id: "d1", name: "كوكتيل أبو علي طبقات", desc: "مزيج طبيعي من المانجا والفراولة والموز مع الكريمة الطازجة والنعناع.", price: "38,000 ل.س", image: "/src/assets/images/cat_drinks_sweets_1796410395872.jpg", focus: "28% 50%", featured: true, available: true },
+              { id: "d2", name: "كريب نوتيلا وفراولة", desc: "كريب ذهبي رقيق محشو ومغطى بشوكولا النوتيلا والشوكولا البيضاء وقطع الفراولة الطازجة.", price: "52,000 ل.س", image: "/src/assets/images/cat_drinks_sweets_1796410395872.jpg", focus: "66% 66%", featured: true, available: true },
+              { id: "d3", name: "ليموناضة بالنعناع المثلج", desc: "عصير ليمون طبيعي مخفوق مع أوراق النعناع الطازج والثلج المجروش.", price: "22,000 ل.س", iconType: "drink", featured: false, available: true },
+              { id: "d4", name: "عيران بلدي طازج", desc: "لبن عيران بارد ومنعش برغوة ناعمة مثالي مع المشاوي.", price: "15,000 ل.س", iconType: "drink", featured: false, available: true },
+              { id: "d5", name: "وافل فواكه وشوكولا", desc: "وافل مقرمش من الخارج وطري من الداخل مع صوص الشوكولا والموز والفراولة.", price: "55,000 ل.س", iconType: "drink", featured: false, available: true },
+              { id: "d6", name: "مشروبات غازية ومياه", desc: "تشكيلة مشروبات غازية باردة ومياه معدنية.", price: "12,000 ل.س", iconType: "drink", featured: false, available: true }
+            ]
+          }
+        ];
+
+        var SVG_PLATE =
+          '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/></svg>';
+
+        // Firebase Init
+        var fbApp = initializeApp(firebaseConfig);
+        var auth = getAuth(fbApp);
+        var db = getFirestore(fbApp);
+
+        // State
+        var categories = [];
+        var activeTab = "categories";
+        var newCatDataUrl = "";
+        var newItemDataUrl = "";
+        var unsubscribeMenu = null;
+        var pendingConfirmFn = null;
+        var pendingPhotoTarget = null;
+
+        // Auth Refs
+        var authScreen = document.getElementById("auth-screen");
+        var authLoadingMsg = document.getElementById("auth-loading-msg");
+        var authLoginForm = document.getElementById("auth-login-form");
+        var authErrorBox = document.getElementById("auth-error-box");
+        var authEmailInput = document.getElementById("auth-email-input");
+        var authPasswordInput = document.getElementById("auth-password-input");
+        var authTogglePassword = document.getElementById("auth-toggle-password");
+        var authSubmitBtn = document.getElementById("auth-submit-btn");
+
+        // Admin Refs
+        var adminWrap = document.getElementById("admin-wrap");
+        var headerStats = document.getElementById("header-stats");
+        var btnSignOut = document.getElementById("btn-sign-out");
+        var navTabBtns = document.querySelectorAll(".nav-tab");
+        var tabCategories = document.getElementById("tab-categories");
+        var tabItems = document.getElementById("tab-items");
+        var tabPrices = document.getElementById("tab-prices");
+        var errorBanner = document.getElementById("firestore-error-banner");
+        var seedBanner = document.getElementById("seed-banner");
+
+        // Tab 1 Refs
+        var addCatForm = document.getElementById("add-cat-form");
+        var newCatName = document.getElementById("new-cat-name");
+        var newCatFile = document.getElementById("new-cat-file");
+        var newCatPreviewRow = document.getElementById("new-cat-preview-row");
+        var newCatPreviewImg = document.getElementById("new-cat-preview-img");
+        var btnAddCatSubmit = document.getElementById("btn-add-cat-submit");
+        var editCatList = document.getElementById("edit-cat-list");
+
+        // Tab 2 Refs
+        var addItemForm = document.getElementById("add-item-form");
+        var newItemCat = document.getElementById("new-item-cat");
+        var newItemName = document.getElementById("new-item-name");
+        var newItemPrice = document.getElementById("new-item-price");
+        var newItemDesc = document.getElementById("new-item-desc");
+        var newItemFile = document.getElementById("new-item-file");
+        var newItemPreviewRow = document.getElementById("new-item-preview-row");
+        var newItemPreviewImg = document.getElementById("new-item-preview-img");
+        var btnAddItemSubmit = document.getElementById("btn-add-item-submit");
+
+        // Tab 3 Refs
+        var pricesGroupsContainer = document.getElementById("prices-groups-container");
+        var sharedPhotoPicker = document.getElementById("shared-photo-picker");
+
+        // Confirm Modal Refs
+        var confirmModal = document.getElementById("confirm-modal");
+        var confirmMsg = document.getElementById("confirm-msg");
+        var confirmCancel = document.getElementById("confirm-cancel");
+        var confirmOk = document.getElementById("confirm-ok");
+        var toastStack = document.getElementById("toast-stack");
+
+        function showToast(msg, isError) {
+          var el = document.createElement("div");
+          el.className = "toast" + (isError ? " is-error" : "");
+          el.textContent = msg;
+          toastStack.appendChild(el);
+          setTimeout(function () {
+            el.remove();
+          }, 2800);
+        }
+
+        function sanitizeImageUrl(url) {
+          var trimmed = (url || "").trim();
+          if (!trimmed) return "";
+          if (trimmed.startsWith("/") && !trimmed.startsWith("//")) return trimmed;
+          if (/^data:image\/(jpeg|jpg|png|webp);base64,[A-Za-z0-9+/=]+$/i.test(trimmed)) {
+            return trimmed;
+          }
+          try {
+            var parsed = new URL(trimmed);
+            if (parsed.protocol === "https:" || parsed.protocol === "http:") {
+              return parsed.href;
+            }
+          } catch (e) {}
+          return "";
+        }
+
+        // Automatic Client-Side Studio Image Compression (keeps Firestore docs light & fast)
+        function compressImageFile(file) {
+          return new Promise(function (resolve, reject) {
+            if (!file || !file.type || !file.type.startsWith("image/")) {
+              reject(new Error("يرجى اختيار ملف صورة صالح"));
+              return;
+            }
+            var reader = new FileReader();
+            reader.onload = function (evt) {
+              var img = new Image();
+              img.onload = function () {
+                var maxDim = 520;
+                var w = img.width;
+                var h = img.height;
+                if (w > maxDim || h > maxDim) {
+                  if (w >= h) {
+                    h = Math.round((h * maxDim) / w);
+                    w = maxDim;
+                  } else {
+                    w = Math.round((w * maxDim) / h);
+                    h = maxDim;
+                  }
+                }
+                var canvas = document.createElement("canvas");
+                canvas.width = w;
+                canvas.height = h;
+                var ctx = canvas.getContext("2d");
+                ctx.drawImage(img, 0, 0, w, h);
+                var dataUrl = canvas.toDataURL("image/jpeg", 0.72);
+                resolve(dataUrl);
+              };
+              img.onerror = function () {
+                reject(new Error("تعذر قراءة الصورة"));
+              };
+              img.src = evt.target.result;
+            };
+            reader.onerror = function () {
+              reject(new Error("تعذر تحميل الملف"));
+            };
+            reader.readAsDataURL(file);
+          });
+        }
+
+        // Auth Logic
+        function getAuthErrorMessage(err) {
+          var code = err && err.code ? err.code : "";
+          if (
+            code === "auth/invalid-credential" ||
+            code === "auth/wrong-password" ||
+            code === "auth/user-not-found"
+          ) {
+            return "البريد الإلكتروني أو كلمة المرور غير صحيحة.";
+          }
+          if (code === "auth/invalid-email") return "صيغة البريد الإلكتروني غير صالحة.";
+          if (code === "auth/too-many-requests") return "محاولات كثيرة، يرجى الانتظار قليلاً.";
+          if (code === "auth/operation-not-allowed") {
+            return "يرجى تفعيل تسجيل الدخول بالبريد وكلمة السر داخل Firebase Authentication.";
+          }
+          return "تعذر تسجيل الدخول، تأكد من البيانات وإعدادات Firebase.";
+        }
+
+        authTogglePassword.addEventListener("click", function () {
+          var isPwd = authPasswordInput.type === "password";
+          authPasswordInput.type = isPwd ? "text" : "password";
+          authTogglePassword.textContent = isPwd ? "إخفاء" : "عرض";
+        });
+
+        authLoginForm.addEventListener("submit", async function (e) {
+          e.preventDefault();
+          var email = authEmailInput.value.trim();
+          var pwd = authPasswordInput.value;
+          if (!email || !pwd) return;
+
+          authErrorBox.hidden = true;
+          authSubmitBtn.disabled = true;
+          authSubmitBtn.textContent = "جاري التحقق...";
+          try {
+            await signInWithEmailAndPassword(auth, email, pwd);
+            authPasswordInput.value = "";
+          } catch (err) {
+            authErrorBox.textContent = getAuthErrorMessage(err);
+            authErrorBox.hidden = false;
+          } finally {
+            authSubmitBtn.disabled = false;
+            authSubmitBtn.textContent = "تسجيل الدخول";
+          }
+        });
+
+        btnSignOut.addEventListener("click", async function () {
+          try {
+            await signOut(auth);
+            showToast("تم تسجيل الخروج");
+          } catch (err) {
+            showToast("تعذر تسجيل الخروج", true);
+          }
+        });
+
+        // Tab Switching
+        function switchTab(tabName) {
+          activeTab = tabName;
+          navTabBtns.forEach(function (btn) {
+            btn.classList.toggle("is-active", btn.getAttribute("data-tab") === tabName);
+          });
+          tabCategories.hidden = tabName !== "categories";
+          tabItems.hidden = tabName !== "items";
+          tabPrices.hidden = tabName !== "prices";
+        }
+
+        navTabBtns.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            switchTab(btn.getAttribute("data-tab"));
+          });
+        });
+
+        // Firestore Sync
+        function startFirestoreSync() {
+          if (unsubscribeMenu) return;
+          var q = query(collection(db, "menu_categories"), orderBy("order", "asc"));
+          unsubscribeMenu = onSnapshot(
+            q,
+            function (snapshot) {
+              errorBanner.hidden = true;
+              var loaded = [];
+              snapshot.forEach(function (docSnap) {
+                var data = docSnap.data() || {};
+                var rawItems = Array.isArray(data.items) ? data.items : [];
+                var safeItems = rawItems.map(function (it) {
+                  return Object.assign({}, it, {
+                    image: sanitizeImageUrl((it && it.image) || "")
+                  });
+                });
+                loaded.push({
+                  id: docSnap.id,
+                  order: typeof data.order === "number" ? data.order : 999,
+                  visible: data.visible !== false,
+                  title: data.title || "قسم",
+                  tagline: data.tagline || "",
+                  image: sanitizeImageUrl(data.image || ""),
+                  iconType: data.iconType || "meal",
+                  items: safeItems
+                });
+              });
+              categories = loaded;
+              renderAdminData();
+            },
+            function (err) {
+              errorBanner.hidden = false;
+              errorBanner.textContent =
+                err && err.code === "permission-denied"
+                  ? "صلاحيات Firestore مقيدة: تأكد من السماح للمستخدم المسجّل بالقراءة والكتابة في قواعد Firestore لمشروع abo-ali-rest."
+                  : "تعذر الاتصال بقاعدة البيانات Firestore: " + (err && err.message ? err.message : "");
+            }
+          );
+        }
+
+        function stopFirestoreSync() {
+          if (unsubscribeMenu) {
+            unsubscribeMenu();
+            unsubscribeMenu = null;
+          }
+          categories = [];
+        }
+
+        onAuthStateChanged(auth, function (user) {
+          authLoadingMsg.hidden = true;
+          if (user) {
+            authScreen.hidden = true;
+            authLoginForm.hidden = true;
+            adminWrap.hidden = false;
+            startFirestoreSync();
+          } else {
+            stopFirestoreSync();
+            adminWrap.hidden = true;
+            authScreen.hidden = false;
+            authLoginForm.hidden = false;
+            authErrorBox.hidden = true;
+          }
+        });
+
+        // Render All 3 Tabs
+        function renderAdminData() {
+          var totalItems = categories.reduce(function (sum, c) {
+            return sum + c.items.length;
+          }, 0);
+          headerStats.textContent = categories.length + " أقسام · " + totalItems + " صنف (مباشر)";
+          seedBanner.hidden = categories.length > 0;
+
+          renderCategorySelect();
+          renderEditCategoriesList();
+          renderPricesTab();
+        }
+
+        function renderCategorySelect() {
+          var prevVal = newItemCat.value;
+          newItemCat.innerHTML = "";
+          if (categories.length === 0) {
+            var opt = document.createElement("option");
+            opt.value = "";
+            opt.textContent = "لا توجد أقسام بعد — أضف قسماً أولاً";
+            newItemCat.appendChild(opt);
+            return;
+          }
+          categories.forEach(function (cat) {
+            var opt = document.createElement("option");
+            opt.value = cat.id;
+            opt.textContent = cat.title;
+            newItemCat.appendChild(opt);
+          });
+          if (prevVal && categories.some(function (c) { return c.id === prevVal; })) {
+            newItemCat.value = prevVal;
+          }
+        }
+
+        function renderEditCategoriesList() {
+          editCatList.innerHTML = "";
+          if (categories.length === 0) {
+            var empty = document.createElement("p");
+            empty.style.cssText = "text-align:center;color:var(--text-muted);font-size:0.9rem;padding:12px 0;";
+            empty.textContent = "لا توجد أقسام حالياً.";
+            editCatList.appendChild(empty);
+            return;
+          }
+
+          categories.forEach(function (cat) {
+            var card = document.createElement("div");
+            card.className = "edit-cat-card";
+
+            var top = document.createElement("div");
+            top.className = "edit-cat-top";
+
+            var thumb = document.createElement("img");
+            thumb.className = "thumb-square";
+            thumb.src = cat.image || "/src/assets/images/cat_grills_platter_1796410392361.jpg";
+            thumb.alt = cat.title;
+            thumb.setAttribute("referrerpolicy", "no-referrer");
+
+            var nameInput = document.createElement("input");
+            nameInput.type = "text";
+            nameInput.className = "edit-cat-name-input";
+            nameInput.value = cat.title;
+            nameInput.setAttribute("aria-label", "اسم قسم " + cat.title);
+
+            var saveNameBtn = document.createElement("button");
+            saveNameBtn.type = "button";
+            saveNameBtn.className = "btn-green";
+            saveNameBtn.textContent = "✓ حفظ الاسم";
+            saveNameBtn.addEventListener("click", async function () {
+              var nextName = nameInput.value.trim();
+              if (!nextName) return;
+              try {
+                await updateDoc(doc(db, "menu_categories", cat.id), { title: nextName });
+                showToast("تم حفظ اسم القسم لحظياً");
+              } catch (err) {
+                showToast("تعذر حفظ الاسم", true);
+              }
+            });
+
+            top.appendChild(thumb);
+            top.appendChild(nameInput);
+            top.appendChild(saveNameBtn);
+
+            var actions = document.createElement("div");
+            actions.className = "edit-cat-actions";
+
+            var changePhotoBtn = document.createElement("button");
+            changePhotoBtn.type = "button";
+            changePhotoBtn.className = "btn-green";
+            changePhotoBtn.textContent = "تغيير الصورة";
+            changePhotoBtn.addEventListener("click", function () {
+              pendingPhotoTarget = { type: "category", cat: cat };
+              sharedPhotoPicker.value = "";
+              sharedPhotoPicker.click();
+            });
+
+            actions.appendChild(changePhotoBtn);
+            card.appendChild(top);
+            card.appendChild(actions);
+            editCatList.appendChild(card);
+          });
+        }
+
+        function renderPricesTab() {
+          pricesGroupsContainer.innerHTML = "";
+          if (categories.length === 0) {
+            var empty = document.createElement("p");
+            empty.style.cssText = "text-align:center;color:var(--text-muted);font-size:0.9rem;padding:12px 0;";
+            empty.textContent = "لا توجد أقسام أو أصناف بعد.";
+            pricesGroupsContainer.appendChild(empty);
+            return;
+          }
+
+          categories.forEach(function (cat) {
+            var group = document.createElement("div");
+            group.className = "cat-price-group";
+
+            var head = document.createElement("div");
+            head.className = "cat-group-head";
+
+            var titleEl = document.createElement("div");
+            titleEl.className = "cat-group-title";
+            titleEl.textContent = "قسم: " + cat.title + " (" + cat.items.length + " صنف)";
+
+            var delCatBtn = document.createElement("button");
+            delCatBtn.type = "button";
+            delCatBtn.className = "btn-red-sm";
+            delCatBtn.textContent = "حذف القسم";
+            delCatBtn.addEventListener("click", function () {
+              openConfirm('هل تريد حذف قسم "' + cat.title + '" مع جميع أصنافه؟', async function () {
+                try {
+                  await deleteDoc(doc(db, "menu_categories", cat.id));
+                  showToast("تم حذف القسم");
+                } catch (err) {
+                  showToast("تعذر حذف القسم", true);
+                }
+              });
+            });
+
+            head.appendChild(titleEl);
+            head.appendChild(delCatBtn);
+            group.appendChild(head);
+
+            var stack = document.createElement("div");
+            stack.className = "dish-cards-stack";
+
+            if (cat.items.length === 0) {
+              var noItems = document.createElement("p");
+              noItems.style.cssText = "font-size:0.85rem;color:var(--text-muted);text-align:center;padding:8px 0;";
+              noItems.textContent = "لا توجد أصناف في هذا القسم بعد.";
+              stack.appendChild(noItems);
+            } else {
+              cat.items.forEach(function (item, idx) {
+                var card = document.createElement("div");
+                card.className = "dish-edit-card";
+
+                var top = document.createElement("div");
+                top.className = "dish-edit-top";
+
+                var thumbBtn = document.createElement("button");
+                thumbBtn.type = "button";
+                thumbBtn.className = "dish-thumb-btn";
+                thumbBtn.title = "اضغط لتغيير الصورة";
+                if (item.image) {
+                  var img = document.createElement("img");
+                  img.src = item.image;
+                  img.alt = item.name;
+                  img.setAttribute("referrerpolicy", "no-referrer");
+                  if (item.focus) img.style.objectPosition = item.focus;
+                  thumbBtn.appendChild(img);
+                } else {
+                  thumbBtn.innerHTML = SVG_PLATE;
+                }
+                thumbBtn.addEventListener("click", function () {
+                  pendingPhotoTarget = { type: "item", cat: cat, index: idx };
+                  sharedPhotoPicker.value = "";
+                  sharedPhotoPicker.click();
+                });
+
+                var nameInput = document.createElement("input");
+                nameInput.type = "text";
+                nameInput.className = "dish-edit-name";
+                nameInput.value = item.name || "";
+                nameInput.setAttribute("aria-label", "اسم الصنف");
+
+                top.appendChild(thumbBtn);
+                top.appendChild(nameInput);
+
+                var priceInput = document.createElement("input");
+                priceInput.type = "text";
+                priceInput.className = "dish-edit-price";
+                priceInput.value = item.price || "";
+                priceInput.setAttribute("aria-label", "سعر الصنف");
+
+                var bottom = document.createElement("div");
+                bottom.className = "dish-edit-bottom";
+
+                var saveBtn = document.createElement("button");
+                saveBtn.type = "button";
+                saveBtn.className = "btn-green";
+                saveBtn.textContent = "✓ حفظ";
+                saveBtn.addEventListener("click", async function () {
+                  var nextName = nameInput.value.trim();
+                  var nextPrice = priceInput.value.trim();
+                  if (!nextName || !nextPrice) {
+                    showToast("يرجى كتابة الاسم والسعر", true);
+                    return;
+                  }
+                  var nextItems = cat.items.slice();
+                  nextItems[idx] = Object.assign({}, nextItems[idx], {
+                    name: nextName,
+                    price: nextPrice
+                  });
+                  try {
+                    await updateDoc(doc(db, "menu_categories", cat.id), { items: nextItems });
+                    showToast('تم حفظ "' + nextName + '" لحظياً');
+                  } catch (err) {
+                    showToast("تعذر الحفظ", true);
+                  }
+                });
+
+                var changePhotoMini = document.createElement("button");
+                changePhotoMini.type = "button";
+                changePhotoMini.className = "btn-photo-mini";
+                changePhotoMini.textContent = "تغيير الصورة";
+                changePhotoMini.addEventListener("click", function () {
+                  pendingPhotoTarget = { type: "item", cat: cat, index: idx };
+                  sharedPhotoPicker.value = "";
+                  sharedPhotoPicker.click();
+                });
+
+                var trashBtn = document.createElement("button");
+                trashBtn.type = "button";
+                trashBtn.className = "btn-trash";
+                trashBtn.title = "حذف الصنف";
+                trashBtn.setAttribute("aria-label", "حذف " + item.name);
+                trashBtn.innerHTML =
+                  '<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 19a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>';
+                trashBtn.addEventListener("click", function () {
+                  openConfirm('هل تريد حذف الصنف "' + item.name + '"؟', async function () {
+                    var filteredItems = cat.items.filter(function (_, i) {
+                      return i !== idx;
+                    });
+                    try {
+                      await updateDoc(doc(db, "menu_categories", cat.id), { items: filteredItems });
+                      showToast("تم حذف الصنف");
+                    } catch (err) {
+                      showToast("تعذر حذف الصنف", true);
+                    }
+                  });
+                });
+
+                bottom.appendChild(saveBtn);
+                bottom.appendChild(trashBtn);
+                bottom.appendChild(changePhotoMini);
+
+                card.appendChild(top);
+                card.appendChild(priceInput);
+                card.appendChild(bottom);
+                stack.appendChild(card);
+              });
+            }
+
+            group.appendChild(stack);
+            pricesGroupsContainer.appendChild(group);
+          });
+        }
+
+        // Studio File Pickers (Auto Compress)
+        newCatFile.addEventListener("change", async function () {
+          var file = newCatFile.files && newCatFile.files[0];
+          if (!file) return;
+          try {
+            newCatDataUrl = await compressImageFile(file);
+            newCatPreviewImg.src = newCatDataUrl;
+            newCatPreviewRow.hidden = false;
+          } catch (err) {
+            showToast(err.message || "تعذر تجهيز الصورة", true);
+          }
+        });
+
+        newItemFile.addEventListener("change", async function () {
+          var file = newItemFile.files && newItemFile.files[0];
+          if (!file) return;
+          try {
+            newItemDataUrl = await compressImageFile(file);
+            newItemPreviewImg.src = newItemDataUrl;
+            newItemPreviewRow.hidden = false;
+          } catch (err) {
+            showToast(err.message || "تعذر تجهيز الصورة", true);
+          }
+        });
+
+        sharedPhotoPicker.addEventListener("change", async function () {
+          var file = sharedPhotoPicker.files && sharedPhotoPicker.files[0];
+          var target = pendingPhotoTarget;
+          pendingPhotoTarget = null;
+          if (!file || !target) return;
+
+          try {
+            var compressed = await compressImageFile(file);
+            if (target.type === "category") {
+              await updateDoc(doc(db, "menu_categories", target.cat.id), { image: compressed });
+              showToast("تم تغيير صورة القسم لحظياً");
+            } else if (target.type === "item") {
+              var nextItems = target.cat.items.slice();
+              nextItems[target.index] = Object.assign({}, nextItems[target.index], {
+                image: compressed,
+                focus: "center"
+              });
+              await updateDoc(doc(db, "menu_categories", target.cat.id), { items: nextItems });
+              showToast("تم تغيير صورة الصنف لحظياً");
+            }
+          } catch (err) {
+            showToast("تعذر تحديث الصورة", true);
+          }
+        });
+
+        // Add Category Submit
+        addCatForm.addEventListener("submit", async function (e) {
+          e.preventDefault();
+          var title = newCatName.value.trim();
+          if (!title) return;
+
+          btnAddCatSubmit.disabled = true;
+          btnAddCatSubmit.textContent = "جاري الإضافة...";
+          try {
+            var newId = "cat_" + Date.now();
+            var maxOrder = categories.reduce(function (m, c) {
+              return Math.max(m, c.order || 0);
+            }, 0);
+            await setDoc(doc(db, "menu_categories", newId), {
+              id: newId,
+              order: maxOrder + 1,
+              visible: true,
+              title: title,
+              tagline: "تشكيلة مميزة من مطعم أبو علي",
+              image: newCatDataUrl || "/src/assets/images/cat_grills_platter_1796410392361.jpg",
+              iconType: "meal",
+              items: []
+            });
+            newCatName.value = "";
+            newCatFile.value = "";
+            newCatDataUrl = "";
+            newCatPreviewRow.hidden = true;
+            showToast('تمت إضافة قسم "' + title + '" فوراً');
+          } catch (err) {
+            showToast("تعذر إضافة القسم", true);
+          } finally {
+            btnAddCatSubmit.disabled = false;
+            btnAddCatSubmit.textContent = "إضافة القسم فوراً";
+          }
+        });
+
+        // Add Item Submit
+        addItemForm.addEventListener("submit", async function (e) {
+          e.preventDefault();
+          var catId = newItemCat.value;
+          var cat = categories.find(function (c) {
+            return c.id === catId;
+          });
+          if (!cat) {
+            showToast("يرجى إضافة قسم أولاً", true);
+            return;
+          }
+          var name = newItemName.value.trim();
+          var price = newItemPrice.value.trim();
+          if (!name || !price) return;
+
+          btnAddItemSubmit.disabled = true;
+          btnAddItemSubmit.textContent = "جاري الإضافة...";
+          try {
+            var updatedItems = cat.items.slice();
+            updatedItems.push({
+              id: "item_" + Date.now(),
+              name: name,
+              price: price,
+              desc: newItemDesc.value.trim() || "محضّر طازجاً على طريقة مطعم أبو علي",
+              image: newItemDataUrl || "",
+              iconType: cat.iconType || "meal",
+              featured: false,
+              available: true
+            });
+            await updateDoc(doc(db, "menu_categories", cat.id), { items: updatedItems });
+            newItemName.value = "";
+            newItemPrice.value = "";
+            newItemDesc.value = "";
+            newItemFile.value = "";
+            newItemDataUrl = "";
+            newItemPreviewRow.hidden = true;
+            showToast('تمت إضافة "' + name + '" إلى قسم ' + cat.title);
+          } catch (err) {
+            showToast("تعذر إضافة الصنف", true);
+          } finally {
+            btnAddItemSubmit.disabled = false;
+            btnAddItemSubmit.textContent = "إضافة المنتج فوراً";
+          }
+        });
+
+        // Seed Default Menu
+        document.getElementById("btn-seed-default").addEventListener("click", async function () {
+          try {
+            var batch = writeBatch(db);
+            DEFAULT_SEED_CATEGORIES.forEach(function (cat) {
+              batch.set(doc(db, "menu_categories", cat.id), cat);
+            });
+            await batch.commit();
+            showToast("تم استيراد المينيو الافتراضي بنجاح");
+          } catch (err) {
+            showToast("تعذر الاستيراد — تحقق من صلاحيات Firestore", true);
+          }
+        });
+
+        // Confirm Modal Helpers
+        function openConfirm(msg, onConfirm) {
+          confirmMsg.textContent = msg;
+          pendingConfirmFn = onConfirm;
+          confirmModal.hidden = false;
+        }
+
+        function closeConfirm() {
+          confirmModal.hidden = true;
+          pendingConfirmFn = null;
+        }
+
+        confirmCancel.addEventListener("click", closeConfirm);
+        confirmModal.addEventListener("click", function (e) {
+          if (e.target === confirmModal) closeConfirm();
+        });
+        confirmOk.addEventListener("click", function () {
+          var fn = pendingConfirmFn;
+          closeConfirm();
+          if (typeof fn === "function") fn();
+        });
+      })();
+    </script>
+  </body>
+</html>
 
